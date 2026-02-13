@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aurorasentinel-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: aurorasentinel
+  template:
+    metadata:
+      labels:
+        app: aurorasentinel
+    spec:
+      containers:
+        - name: aurorasentinel
+          image: aurorasentinel:latest
+          ports:
+            - containerPort: 5000
